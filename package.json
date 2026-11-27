@@ -1,0 +1,70 @@
+{
+  "name": "vi-bg",
+  "version": "0.1.0",
+  "description": "Procedural image post-processing for WebGL 2, with a Svelte 5 component.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "webgl2",
+    "glsl",
+    "image-processing",
+    "svelte"
+  ],
+  "exports": {
+    ".": {
+      "types": "./lib-dist/index.d.ts",
+      "default": "./lib-dist/index.js"
+    },
+    "./svelte": {
+      "types": "./lib-dist/svelte.d.ts",
+      "svelte": "./lib-dist/svelte.js"
+    }
+  },
+  "files": [
+    "lib-dist",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "peerDependencies": {
+    "svelte": "^5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "svelte": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "dev": "npm run build:lib && vite",
+    "dev:lib": "svelte-package -i src/lib -o lib-dist --watch",
+    "build:lib": "svelte-package -i src/lib -o lib-dist",
+    "build:playground": "npm run build:lib && vite build",
+    "build": "npm run build:playground",
+    "preview": "vite preview",
+    "check": "npm run build:lib && svelte-check --tsconfig ./tsconfig.json",
+    "check:package": "publint && node scripts/check-package.mjs",
+    "verify": "npm run check && vite build && npm run check:package",
+    "prepack": "npm run build:lib",
+    "prepublishOnly": "npm run verify"
+  },
+  "devDependencies": {
+    "@sveltejs/package": "^2.5.8",
+    "@sveltejs/vite-plugin-svelte": "6.2.4",
+    "@tweakpane/core": "^2.0.5",
+    "publint": "^0.3.25",
+    "svelte": "5.58.0",
+    "svelte-check": "4.4.6",
+    "typescript": "5.9.3",
+    "vite": "7.3.1",
+    "tweakpane": "^4.0.5"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/v7vb9y/vi-bg.git"
+  },
+  "homepage": "https://github.com/v7vb9y/vi-bg#readme",
+  "bugs": {
+    "url": "https://github.com/v7vb9y/vi-bg/issues"
+  }
+}

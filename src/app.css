@@ -1,0 +1,108 @@
+:root {
+  color-scheme: dark;
+  background: #111;
+  color: #f5f5f5;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 11px;
+}
+
+body { margin: 0; }
+
+.stage,
+.processed,
+.original {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.original { display: block; }
+.obscured { visibility: hidden; }
+
+.pane-host {
+  position: fixed;
+  z-index: 1;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  width: min(280px, calc(100% - 28px));
+  max-height: min(calc(100% - 76px), 78dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+
+  /* Tweakpane's Translucent preset. */
+  --tp-base-background-color: hsla(0, 0%, 10%, 0.8);
+  --tp-base-shadow-color: hsla(0, 0%, 0%, 0.2);
+  --tp-button-background-color: hsla(0, 0%, 80%, 1);
+  --tp-button-background-color-active: hsla(0, 0%, 100%, 1);
+  --tp-button-background-color-focus: hsla(0, 0%, 95%, 1);
+  --tp-button-background-color-hover: hsla(0, 0%, 85%, 1);
+  --tp-button-foreground-color: hsla(0, 0%, 0%, 0.8);
+  --tp-container-background-color: hsla(0, 0%, 0%, 0.3);
+  --tp-container-background-color-active: hsla(0, 0%, 0%, 0.6);
+  --tp-container-background-color-focus: hsla(0, 0%, 0%, 0.5);
+  --tp-container-background-color-hover: hsla(0, 0%, 0%, 0.4);
+  --tp-container-foreground-color: hsla(0, 0%, 100%, 0.5);
+  --tp-groove-foreground-color: hsla(0, 0%, 0%, 0.2);
+  --tp-input-background-color: hsla(0, 0%, 0%, 0.3);
+  --tp-input-background-color-active: hsla(0, 0%, 0%, 0.6);
+  --tp-input-background-color-focus: hsla(0, 0%, 0%, 0.5);
+  --tp-input-background-color-hover: hsla(0, 0%, 0%, 0.4);
+  --tp-input-foreground-color: hsla(0, 0%, 100%, 0.5);
+  --tp-label-foreground-color: hsla(0, 0%, 100%, 0.5);
+  --tp-monitor-background-color: hsla(0, 0%, 0%, 0.3);
+  --tp-monitor-foreground-color: hsla(0, 0%, 100%, 0.3);
+  --tp-base-border-radius: 0px;
+  --tp-blade-border-radius: 0px;
+}
+
+.pane-host :focus-visible {
+  outline: 1px solid #fff;
+  outline-offset: -1px;
+}
+
+.hud {
+  position: fixed;
+  left: max(14px, env(safe-area-inset-left));
+  right: 14px;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  pointer-events: none;
+  text-shadow: 0 1px 3px #000, 0 0 8px #000, 0 0 2px #000;
+}
+
+.notice { margin: 0 0 8px; }
+.notice:empty { display: none; }
+
+.shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 16px;
+  margin: 0;
+}
+
+kbd { font: inherit; font-weight: 700; }
+
+.drop-target {
+  display: grid;
+  position: fixed;
+  z-index: 2;
+  inset: 0;
+  place-items: center;
+  background: #0009;
+  color: #fff;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.image-credit {
+  position: fixed;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  margin: 0;
+  pointer-events: none;
+  text-shadow: 0 1px 3px #000, 0 0 8px #000, 0 0 2px #000;
+}
+
+@media (max-width: 640px) {
+  .hud { bottom: calc(max(14px, env(safe-area-inset-bottom)) + 20px); }
+}
